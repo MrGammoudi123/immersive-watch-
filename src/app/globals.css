@@ -1,0 +1,47 @@
+@import "tailwindcss";
+@import "@fontsource-variable/manrope";
+@import "@fontsource/cormorant-garamond/400.css";
+@import "@fontsource/cormorant-garamond/500.css";
+@import "@fontsource/cormorant-garamond/500-italic.css";
+@import "@fontsource/cormorant-garamond/600.css";
+
+@theme {
+  --color-night: #030a08;
+  --color-forest: #07201a;
+  --color-emerald: #0f4a38;
+  --color-jade: #5fbf9b;
+  --color-champagne: #d9bb83;
+  --color-ivory: #f4efe3;
+  --color-ink: #13201b;
+  --color-sage: #a6b7af;
+  --font-sans: "Manrope Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+}
+
+html { scroll-behavior: smooth; }
+body { background: var(--color-night); color: var(--color-ivory); }
+:focus-visible { outline: 2px solid var(--color-champagne); outline-offset: 3px; }
+::selection { background: var(--color-champagne); color: var(--color-ink); }
+
+@utility btn {
+  @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-6 text-sm font-semibold tracking-wide transition duration-300 disabled:cursor-not-allowed disabled:opacity-45;
+}
+
+@layer components {
+  .kicker { @apply text-[11px] font-semibold uppercase tracking-[0.28em] text-champagne; }
+  .btn-gold { @apply btn bg-champagne text-ink hover:bg-[#ecd3a1]; }
+  .btn-line { @apply btn border border-champagne/45 text-ivory hover:border-champagne hover:bg-champagne/10; }
+  .btn-dark { @apply btn bg-emerald text-ivory hover:bg-[#166049]; }
+  .chip { @apply inline-flex min-h-11 shrink-0 cursor-pointer items-center justify-center rounded-full border border-white/15 px-4 text-xs font-semibold text-sage transition hover:border-champagne/70 hover:text-ivory aria-pressed:border-champagne aria-pressed:bg-champagne aria-pressed:text-ink; }
+  .stage-fade { mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 55%, transparent 100%); }
+  .velvet { background: radial-gradient(ellipse at 50% 45%, #155640 0%, #082a1f 38%, #030a08 74%); }
+  .plinth { background: radial-gradient(ellipse at 50% 38%, #1a5a44 0%, #0a2b20 55%, #06170f 100%); }
+  .part-label { position: absolute; top: 0; left: 0; white-space: nowrap; border: 1px solid rgb(217 187 131 / 0.45); background: rgb(3 10 8 / 0.78); border-radius: 99px; padding: 3px 10px; font-size: 10px; letter-spacing: 0.08em; color: #f4efe3; transition: opacity 0.25s; }
+}
+
+@keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+.rise { animation: rise 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}

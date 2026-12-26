@@ -1,0 +1,3 @@
+The supplied ZIP contained the source of the 3D boutique but omitted the generated product WebP files, the pre-rendered MP4 and screenshot package. The product images have been regenerated from the supplied procedural models. The in-browser film tool is available from /atelier; the original offline render-assets script can render a separate MP4. The former internal deliverables index is retained as a reference under docs, not served as a storefront page.
+
+This repository is a concept, not a real shop. Product models are illustrative; the retailer must confirm prices, stock and catalog details before launch. No payment or order transmission is enabled.
